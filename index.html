@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CETis 20 - Prevención de Marihuana</title>
+    <style>
+        /* Variables de diseño modernas */
+        :root {
+            --primary: #0b8f46;
+            --primary-light: #39d66d;
+            --primary-dark: #065f2e;
+            --bg-gradient: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+            --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --card-hover-shadow: 0 20px 40px -5px rgba(11, 143, 70, 0.1), 0 8px 16px -6px rgba(11, 143, 70, 0.1);
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f8fafc;
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar Efecto Glassmorphism */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(11, 143, 70, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 18px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header h2 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            margin-left: 24px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary-light);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: var(--bg-gradient);
+            padding: 120px 10% 60px 10%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(57, 214, 109, 0.15);
+            border-radius: 50%;
+            filter: blur(80px);
+            top: 10%;
+            left: 10%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-main);
+            max-width: 900px;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            background: rgba(11, 143, 70, 0.1);
+            color: var(--primary-dark);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 100px 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.25rem;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 48px;
+            max-width: 700px;
+        }
+
+        /* Tarjetas - Marco Teórico */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .card .icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Línea del Tiempo Moderna */
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 5px;
+            bottom: 5px;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary-light), var(--primary));
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.01);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 35px;
+            width: 15px;
+            height: 15px;
+            background: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .timeline-item h3 {
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Indicadores y Barras */
+        .metrics-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .metric-group {
+            margin-bottom: 24px;
+        }
+
+        .metric-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .metric-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .bar {
+            height: 12px;
+            background: #f1f5f9;
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 100px;
+            width: 0; /* Animado por JS o CSS */
+            transition: width 1.5s ease-out;
+        }
+
+        /* Estrategias de Prevención (Lista estilizada) */
+        .grid-strategies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .strategy-item {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .strategy-number {
+            background: rgba(11, 143, 70, 0.1);
+            color: var(--primary-dark);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .strategy-content h4 {
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .strategy-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* Animaciones al Scroll mejoradas */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            header { padding: 15px 5%; }
+            nav { display: none; } /* Se podría hacer menú hamburguesa, simplificado para este ejemplo */
+            .hero h1 { font-size: 2.5rem; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>CETis 20</h2>
+        <nav>
+            <a href="#intro">Introducción</a>
+            <a href="#marco">Marco Teórico</a>
+            <a href="#linea">Línea de Acción</a>
+            <a href="#indicadores">Indicadores</a>
+            <a href="#prevencion">Estrategias</a>
+        </nav>
+    </header>
+
+    
+
+<section class="hero hidden">
+        <span class="badge">Ciclo Escolar 2025-2026</span>
+        <h1>Prevención del uso de marihuana en jóvenes</h1>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200" alt="Estudiantes aprendiendo" style="max-width:700px;width:100%;border-radius:20px;margin:25px 0;box-shadow:0 10px 25px rgba(0,0,0,.15);">
+        <p>Un proyecto educativo enfocado en la concientización, el desarrollo de habilidades socioemocionales y la toma de decisiones responsables en nuestra comunidad estudiantil.</p>
+        <div style="background:rgba(11,143,70,.1);padding:18px 25px;border-radius:15px;max-width:800px;margin-top:15px;">
+            <strong>“La mejor prevención nace del conocimiento: cada día que aprendes algo nuevo, fortaleces tu futuro y tu capacidad para tomar decisiones inteligentes.”</strong>
+        </div>
+    </section>
+
+
+
+    <section id="intro" class="hidden">
+        <h2>Introducción al Proyecto</h2>
+        <p class="section-desc">Por qué es crucial intervenir en esta etapa del desarrollo estudiantil.</p>
+        <div style="background: white; padding: 40px; border-radius: 24px; box-shadow: var(--card-shadow);">
+            <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">
+                La adolescencia media, particularmente durante el ingreso al **segundo semestre del bachillerato**, representa una etapa de transición crítica donde los jóvenes enfrentan una mayor exposición a entornos sociales diversos y nuevas presiones de pares.
+            </p>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">
+                Este programa preventivo no busca la prohibición desde el miedo, sino **fortalecer el criterio propio, la inteligencia emocional y los entornos familiares/ambientales** de los alumnos del CETis 20 para reducir de manera drástica las conductas de riesgo asociadas al consumo temprano de sustancias.
+            </p>
+        </div>
+    </section>
+
+    <section id="marco" class="hidden">
+        <h2>Marco Teórico Integrado</h2>
+        <p class="section-desc">Comprendiendo las bases del problema y las herramientas disponibles para mitigarlo.</p>
+        
+        <div class="card-container">
+            <div class="card">
+                <span class="icon">🧠</span>
+                <h3>La Marihuana y el Cerebro</h3>
+                <p>El cannabis contiene componentes psicoactivos (como el THC) que impactan directamente en un cerebro que aún está en desarrollo. Afecta áreas ligadas a la memoria, la concentración y la toma de decisiones a largo plazo.</p>
+            </div>
+            <div class="card">
+                <span class="icon">⚠️</span>
+                <h3>Factores de Riesgo</h3>
+                <p>Elementos que elevan la vulnerabilidad del estudiante: la necesidad de aceptación o presión social, la normalización de consumos en medios digitales, la curiosidad innata y la desinformación sobre efectos secundarios.</p>
+            </div>
+            <div class="card">
+                <span class="icon">🛡️</span>
+                <h3>Factores Protectores</h3>
+                <p>Los pilares que resguardan al alumno: una comunicación abierta y asertiva en la familia, la integración activa en disciplinas deportivas o artísticas, y el acceso a un departamento de orientación escolar cercano.</p>
+            </div>
+            <div class="card">
+                <span class="icon">📉</span>
+                <h3>Consecuencias Directas</h3>
+                <p>El consumo temprano se asocia estadísticamente con la disminución del rendimiento académico, problemas de ausentismo escolar y dificultades en la regulación del estado de ánimo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="linea" class="hidden">
+        <h2>Línea de Acción del Proyecto</h2>
+        <p class="section-desc">El proceso metodológico diseñado para la ejecución y evaluación del programa.</p>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Etapa 1</h3>
+                <h4>Diagnóstico y Detección</h4>
+                <p>Aplicación de encuestas anónimas para identificar el nivel de conocimiento, mitos arraigados y percepción del riesgo real entre los grupos de segundo semestre.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Etapa 2</h3>
+                <h4>Planificación de Contenidos</h4>
+                <p>Análisis y filtrado de la información recolectada. Diseño de material didáctico audiovisual, dinámicas grupales y preparación de ponentes especializados.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Etapa 3</h3>
+                <h4>Intervención Comunitaria</h4>
+                <p>Lanzamiento de campañas visuales dentro de los planteles y distribución de infografías digitales enfocadas en mitigar la desinformación.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Etapa 4</h3>
+                <h4>Talleres Dinámicos</h4>
+                <p>Ejecución de conferencias participativas y foros de debate enfocados en el desarrollo del pensamiento crítico y el saber decir "no".</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Etapa 5</h3>
+                <h4>Medición de Impacto</h4>
+                <p>Evaluación final mediante un segundo test comparativo para medir la retención del mensaje preventivo y el cambio en la percepción de riesgo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="indicadores" class="hidden">
+        <h2>Indicadores de Impacto Estimado</h2>
+        <p class="section-desc">Metas porcentuales propuestas gracias al alcance integral de este proyecto educativo.</p>
+        
+        <div class="metrics-container">
+            <div class="metric-group">
+                <div class="metric-label">
+                    <span>Aumento en percepción del riesgo real</span>
+                    <span>90%</span>
+                </div>
+                <div class="bar"><div class="fill" data-width="90%"></div></div>
+            </div>
+            <div class="metric-group">
+                <div class="metric-label">
+                    <span>Estudiantes capacitados en asertividad</span>
+                    <span>85%</span>
+                </div>
+                <div class="bar"><div class="fill" data-width="85%"></div></div>
+            </div>
+            <div class="metric-group">
+                <div class="metric-label">
+                    <span>Integración y asistencia familiar a talleres</span>
+                    <span>80%</span>
+                </div>
+                <div class="bar"><div class="fill" data-width="80%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="prevencion" class="hidden">
+        <h2>Estrategias Clave de Prevención</h2>
+        <p class="section-desc">Acciones concretas e institucionales articuladas para el día a día en el plantel.</p>
+        
+        <div class="grid-strategies">
+            <div class="strategy-item">
+                <div class="strategy-number">1</div>
+                <div class="strategy-content">
+                    <h4>Campañas de Información Científica</h4>
+                    <p>Uso de datos médicos y psicológicos reales, huyendo del lenguaje punitivo y basándose en la ciencia.</p>
+                </div>
+            </div>
+            <div class="strategy-item">
+                <div class="strategy-number">2</div>
+                <div class="strategy-content">
+                    <h4>Alternativas Saludables e Identidad</h4>
+                    <p>Fomento a torneos relámpago de fútbol, básquetbol y talleres vespertinos de música, pintura o ajedrez.</p>
+                </div>
+            </div>
+            <div class="strategy-item">
+                <div class="strategy-number">3</div>
+                <div class="strategy-content">
+                    <h4>Red de Canalización Psicológica</h4>
+                    <p>Asesorías individuales, seguras y confidenciales para aquellos alumnos que muestren vulnerabilidades emocionales.</p>
+                </div>
+            </div>
+            <div class="strategy-item">
+                <div class="strategy-number">4</div>
+                <div class="strategy-content">
+                    <h4>Talleres de Co-responsabilidad Familiar</h4>
+                    <p>Pláticas para padres orientadas a identificar conductas inusuales y a entablar diálogos sanos con sus hijos en casa.</p>
+                </div>
+            </div>
+            <div class="strategy-item">
+                <div class="strategy-number">5</div>
+                <div class="strategy-content">
+                    <h4>Habilidades Socioemocionales</h4>
+                    <p>Dinámicas en el aula centradas en la autoestima, el manejo del estrés escolar y el control de la frustración.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Proyecto Académico de Concientización Social | <strong>CETis 20</strong></p>
+        <p style="margin-top: 5px; font-size: 0.8rem; opacity: 0.7;">Ciclo Escolar 2025-2026. Diseñado con fines didácticos e institucionales.</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    entry.target.classList.add("show");
+                    
+                    // Si la sección contiene barras de progreso, las animamos individualmente
+                    const fills = entry.target.querySelectorAll('.fill');
+                    if(fills.length > 0) {
+                        fills.forEach(fill => {
+                            fill.style.width = fill.getAttribute('data-width');
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll(".hidden").forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
